@@ -33,20 +33,24 @@
   <div id="safe-area"></div>
   <div id="loading" class="cover"><span id="message">Yükleniyor…</span><div id="bar"><div id="fill"></div></div></div>
   <div id="turn" class="cover"><div></div><span>Telefonunu yan çevir</span></div>
-  <script src="Build/d3331ff89731c692df2788371daf9a9a.loader.js"></script>
+  <script src="Build/5a2df81b481c005963b7466dc06dad4b.loader.js"></script>
   <script>
     var canvas = document.getElementById('unity-canvas');
     ['contextmenu', 'gesturestart', 'dblclick'].forEach(function (name) {
       document.addEventListener(name, function (event) { event.preventDefault(); });
     });
+    // Tab shows the whole area in the game. It must not leave the canvas.
+    window.addEventListener('keydown', function (event) {
+      if (event.key === 'Tab' && !event.altKey && !event.ctrlKey && !event.metaKey) event.preventDefault();
+    });
     createUnityInstance(canvas, {
-      dataUrl: 'Build/fea7ad8393a096733795febe8863c7c2.data.unityweb',
-      frameworkUrl: 'Build/0a1638d9f92962c9cdd355db4fde6322.framework.js.unityweb',
-      codeUrl: 'Build/e0a7c69e17de3fd9dc5e766302e3f67d.wasm.unityweb',
+      dataUrl: 'Build/fd07b6853b04e35443d5e7c9d6e71fe3.data.unityweb',
+      frameworkUrl: 'Build/4f36bfb649c952041ae4ebf930995b32.framework.js.unityweb',
+      codeUrl: 'Build/648990c887b97e389b8ed4f32575ed32.wasm.unityweb',
       streamingAssetsUrl: 'StreamingAssets',
       companyName: "DefaultCompany",
       productName: "Project Math",
-      productVersion: "0.1.0",
+      productVersion: "0.2.0",
       // The saved game is written into the browser by itself.
       autoSyncPersistentDataPath: true,
       // Three real pixels for one of the page would only make a phone hot.
